@@ -931,30 +931,37 @@ html, body {
       arrow(s, 'M240,82H326', M.g);
       arrow(s, 'M120,140V274H166', M.g);
       arrow(s, 'M590,82H686', M.s, C.signal, 2.5);
-      withTip(box(s, 760, 170, 190, 72, [['停止規則'], ['每圈預測完檢查一次', 't-sub']]),
-        '試了三種：預測不再變、還差多少夠小、另一個小網路預估再跑一圈改善很小');
-      arrow(s, 'M855,140V166', M.s, C.signal, 2.5);
-      arrow(s, 'M855,242V274H754', M.s, C.signal, 2.5);
-      text(s, 866, 264, '不停：再跑一圈', 't-sub');
-      arrow(s, 'M950,206H1030', M.g);
-      text(s, 990, 196, '停', 't-sub', 'middle');
-      stopIcon(s, 1053, 206, C.alert);
-      text(s, 1078, 214, '輸出這一圈的預測', 't-label');
+      const sr = g(s);
+      el(sr, 'rect', { x: 1010, y: 24, width: 398, height: 176, rx: 10, fill: C.paper, stroke: C.context2, 'stroke-width': 1.5 });
+      text(sr, 1030, 60, '停止規則', 't-name');
+      text(sr, 1130, 60, '每圈預測完檢查，試了三種', 't-sub');
+      [['1', '預測不再變', '峰位置跟上一圈幾乎一樣'],
+        ['2', '重建夠接近', '還差多少的比例夠小'],
+        ['3', '預估改善小', '另一個小網路預估進步很小']].forEach((r, i) => {
+        const yy = 102 + i * 34;
+        text(sr, 1030, yy, r[0], 't-sub');
+        text(sr, 1052, yy, r[1], 't-sub', 'start', { style: `fill:${C.ink};font-weight:600` });
+        text(sr, 1150, yy, r[2], 't-sub', 'start', { style: `fill:${C.ink2}` });
+      });
+      withTip(sr, '三種規則一次只用一種，都是低於門檻就停；門檻用模型沒看過的驗證資料定。第 1 種在第 1 圈不准停');
+      arrow(s, 'M950,82H1006', M.s, C.signal, 2.5);
+      arrow(s, 'M1080,200V274H754', M.s, C.signal, 2.5);
+      text(s, 917, 264, '不停：再跑一圈', 't-sub', 'middle');
+      arrow(s, 'M1300,200V238', M.g);
+      text(s, 1312, 226, '停', 't-sub');
+      stopIcon(s, 1190, 264, C.alert);
+      text(s, 1214, 272, '輸出這一圈的預測', 't-label');
       arrow(s, 'M500,274H424', M.s, C.signal, 2.5);
       arrow(s, 'M380,216V144', M.s, C.signal, 2.5);
       arrow(s, 'M570,216V144', M.s, C.signal, 2.5);
       io(s, 0, 24, '輸入'); io(s, 170, 216, '輸入'); io(s, 500, 216, '輸入'); io(s, 690, 24, '輸出');
 
-      text(s, 1040, 50, '要決定', 't-sub');
-      text(s, 1040, 94, '每筆更新幾圈就停', 't-strong');
-      text(s, 1040, 288, '停太早：位置不準', 't-label');
-      text(s, 1040, 326, '跑太多：多花時間', 't-label');
 
       el(s, 'line', { x1: 0, x2: 1408, y1: 360, y2: 360, stroke: C.rule, 'stroke-width': 1 });
       const defs = [
         { x: 0, head: '第 1 圈', a: '還沒有預測，用起始值', b: '還差多少＝原光譜' },
         { x: 480, head: '理想上限', a: '用正確位置事後挑每筆的圈數', b: '實際做不到' },
-        { x: 960, head: '停止規則', a: '只用模型算得到的數字', b: '試了三種' }
+        { x: 960, head: '每筆更新幾圈就停', a: '停太早：位置不準', b: '跑太多：多花時間' }
       ];
       defs.forEach(d => {
         text(s, d.x, 412, d.head, 't-head');
